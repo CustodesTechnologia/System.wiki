@@ -1,66 +1,89 @@
-Welcome to the System wiki!
+![Bolter and Chainsword](img/Title.png)
 
-Access to the test server hardware requires the use of SSH keys.
+# Site Upgrade Grimoire
 
-This page is a fairly complete explanation.
-https://system.cs.kuleuven.be/cs/system/security/ssh/setupkeys/putty-with-key.html
+[READ ME FIRST](Read-Me-First)
+
+This wiki is the grimoire of how the upgrade will be performed.  It's a living document and will change as new facts come to light.
+
+Any errors/typos -- let me know so I can maintain a coherent set of documents (better yet, [file an issue](https://github.com/CustodesTechnologia/System/issues)).
 
 
-Refer to it if you must, but here is the basic steps restated:
+[Summary of Work](Executive-Summary)
+
+## Status and Preliminaries
+
+[UPDATE STATUS](Upgrade-Status)
+
+[Making an Issue](Writing-Issues)
 
 
-I will summarize the steps below to make it even more basic for you.
+## Contributions
 
-1.  On your local PC, run puttygen.exe  (this is not PuTTY, but their complementary tool for generating keys)  Download puttygen.exe the same place you got PuTTY.  I'd recommend going to the source of all PuTTY:  https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+We use the repository to store configuration of the site.
 
-Find `puttygen` for your platform.
+If the configuration files need to be re-applied to the site after the upgrade steps then store them here.  This applies to:
 
-Execute `puttygen`
+1.  Theme XML file(s)
+2.  Graphics (media files)
+3.  Etc..
 
-2. Click the button "Generate"
+[Setup your Github access with SSH](Setup-your-Git-access)
 
-Wiggling the mouse in the blank area will create entropy to aid the generation (faster) of the keys.
+## Logistics
 
-3. Passphrase
+The logistics of how the upgrade happens are [documented here.](Logistics)
 
-After the keys are generated, enter a passphrase.  Make the passphrase as easy to remember and difficult to guess as possible.  Longer is better.
+## Technical Details
 
-4. Copy public key to a file
+[Server Setup](New-Server-Setup)  Details of how to prepare the Linux system to host the Invision Software.
 
-Select all of the text in the box labeled "Public key for pasting into OpenSSH authorized_keys file" (near the top of the window) by dragging the cursor. Right-click over the selection and choose Copy. Finally, click the "Save private key" button to save the private key to a file (Figure 3).
-This is the first file you are saving.  You can literally just use notepad.   Copy from the text-window, Paste into notepad.  Save it.
+[SSH Key Setup](SSHKeys) Details for how we enforce authentication to work on the Server system.
 
-5. Save the Private key.
+[Export Database](Exporting-the-Legacy-Database) Instructions for exporting the database, checklist for creating user if necessary.
 
-Use the button in `puttygen` to Save the Private Key.  Save it to a file on your PC.  Remember where you put it.
+[Copying data with rsync](Copying-Large-Data-Collections)  Moving a lot of data between hosts.
 
-This is the second "file" you are saving.
+[Hardware Profile Trade-offs](Hardware-Tradeoff)   Deep dive into the options for hosting hardware of the site.
 
-6.  Send the admin the Public Key you copied in step 4.  You can safely email it to the admin.  It's the public key.
-Do not ever send anyone the Private Key file.  Keep it private on your local PC.
+[Cleanup Notes](Cleanup)   Cleanup notes.
 
-7. After the admin has copied the data for you into your shell account then the next steps are what you do with PuTTY.  You're done with `puttygen`.
+## Specifics Tracked
 
-8.  Start PuTTY.  Define a new session as follows:
+Specific Technical Issues are documented.
 
-10.   Under the "Host name (or IP address)" field put the IP address the admin gave you.
+### Searching and Indexing
 
-11.   Click the radio dial for "SSH" connection.
+[Elastic Search](ElasticSearch)
 
-12.   For the PORT NUMBER, use the port number the admin gave you.
+### BBCode Conversion
 
-13. Under the configuration:   Connection > Data, for the field "Auto-Login Username" use the username the admin gave you.
+[BBCode-Conversion-Chart-Status](BBCode-Conversion-Chart-Status)
 
-13. Under the configuration:  Connection > SSH > Auth   Find the field for "Private key file for authentication"  Use the Browse button to locate the PRIVATE keyfile you saved in step 5.
+[BBCode-Workarounds](BBCode-Workarounds)
 
-14. Select the configuration menu "Session"  
+[Using-BBCode-post-Upgrade](Using-BBCode-post-Upgrade)
 
-You should now see your general session configuration (SSH radio dial, port number set, IP address of remote host set)
+### System Administration
 
-Give the session a name in the "Saved Sessions" field.  Type in the name there.
+[Upgrade-Status](Upgrade-Status)
 
-15. Press "Save"
+[Upgrade-Steps](Upgrade-Steps)
 
-In the future to connect to the server with that Session configuration.  Select it from the list, press Load, then Connect.
+[Backups](Backups)
 
-It should prompt you for the passphrase you created for the key and then upon success log you into the server.
+[Cleanup](Cleanup)
+
+[Copying-Large-Data-Collections](Copying-Large-Data-Collections)
+
+[Exporting-the-Legacy-Database](Exporting-the-Legacy-Database)
+
+[Site-Email](Site-Email)
+
+[SSHKeys](SSHKeys)
+
+[Last-lap](Last-lap)
+
+[Logistics](Logistics)
+
+
