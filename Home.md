@@ -1,4 +1,4 @@
-![Bolter and Chainsword](img/Title.png)
+![Bolter and Chainsword](./img/Title.png)
 
 # Site Upgrade Grimoire
 
